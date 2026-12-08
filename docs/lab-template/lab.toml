@@ -1,0 +1,23 @@
+# Lab metadata — see "Lab metadata convention" in the root README.
+# Copy to labs/<lab-name>/lab.toml and replace every placeholder.
+
+# Kebab-case; must match the directory name.
+name = "<lab-name>"
+
+# One-line description of the application.
+summary = "<one-line summary>"
+
+# Coconsole plan file stems (without .md), e.g.
+# "03-declarative-commands-and-parsing". Omit a field only when the Lab
+# genuinely requires no stage for that bound.
+minimum_coconsole_stage = "<minimum-stage-stem>"
+target_coconsole_stage = "<target-stage-stem>"
+
+# Optional: capabilities this Lab exercises.
+capabilities = ["<capability>"]
+
+[verification]
+# Non-empty list of shell commands, run by CI from this Lab's directory.
+# The placeholder below fails on purpose so a copied template cannot pass
+# validation by accident; replace it with the real build/test commands.
+commands = ["TODO_REPLACE_WITH_REAL_VERIFICATION_COMMAND"]
