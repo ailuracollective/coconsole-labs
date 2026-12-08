@@ -1,0 +1,18 @@
+schema-version = 1
+modules = ["github-policy"]
+
+[source]
+channel = "release"
+version = "^1.0.0"
+
+[project]
+type = "monorepo"
+
+[release]
+mode = "disabled"
+
+[publish]
+enabled = false
+
+[deploy]
+enabled = false

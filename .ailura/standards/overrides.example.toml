@@ -1,0 +1,68 @@
+# `.ailura/standards/overrides.toml` — the opt-in customization record.
+#
+# It declares deviations; it configures nothing. No workflow reads it, so a value here
+# changes no behaviour. To change the gate, edit that repository's own `policy.yml`.
+#
+# `reason` is required on every override, drop and structural entry. Level 3 also needs
+# `issue:`. Reserved families: type:, status:, complexity:, scope:, priority:, ai:, release:.
+# `type:` is frozen at five members; `complexity:` is canonical at four members.
+# Policy: docs/customization.md.
+#
+# Keep only the sections you use:
+#
+#   extensions        level 1  a label in a family the core does not use
+#   label-overrides   level 2  a core label's color or description
+#   input-overrides   level 2  a gate input's value
+#   drops             level 3  removing a core label
+#   structural        level 3  a gate input's set, or the manifest's shape
+
+# An explicit empty mapping: a comments-only file parses to None, like a truncated one.
+
+# Informational only.
+# extends = "2026-01"
+
+# --- Level 1 ---
+# Same three keys as the manifest; the color is a quoted six-digit string.
+#
+# [[extensions]]
+# name = "area:auth"
+# color = "1D76DB"
+# description = "Authentication, sessions, and permissions."
+
+# --- Level 2 ---
+# `field` is `color` or `description`; `value` is the literal string, so numbers stay quoted.
+# A `description` override replaces the whole string: keep the `[Ailura]` prefix.
+#
+# [[label-overrides]]
+# name = "type:bug"
+# field = "color"
+# value = "B60205"
+# reason = "Red is reserved for security; a bug is not a security incident."
+#
+# [[input-overrides]]
+# input = "title-min"
+# value = "30"
+# reason = "Our commit subjects are descriptive enough that 15 rejects real work."
+
+# --- Level 3 ---
+# `issue` is the ailuracollective/standards issue that approved the deviation.
+#
+# [[drops]]
+# name = "scope:testing"
+# reason = "Test-only work is already classified by `type:task`; the scope adds a second axis for the same fact."
+#
+# `kind: input` changes a gate input's set; `kind: manifest` captures a manifest shape
+# deviation from the core.
+#
+# [[structural]]
+# kind = "input"
+# input = "title-types"
+# value = "feat,fix,chore,docs,refactor,test,build,ci,perf,revert,style,breaking-change"
+# reason = "We do not use release automation, so release PRs are not typed."
+# issue = 13
+#
+# [[structural]]
+# kind = "manifest"
+# manifest = "nested"
+# reason = "Our label manifest nests under a `labels:` key; the header and the reconciliation recipe are ours."
+# issue = 13
