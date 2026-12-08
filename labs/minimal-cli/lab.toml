@@ -1,0 +1,13 @@
+name = "minimal-cli"
+summary = "Smallest declarative Coconsole CLI: one root command, one positional argument, and one flag"
+minimum_coconsole_stage = "03-declarative-commands-and-parsing"
+target_coconsole_stage = "03-declarative-commands-and-parsing"
+capabilities = [
+    "declarative root command",
+    "positional argument",
+    "boolean flag (--shout / -s)",
+    "built-in help and version",
+]
+
+[verification]
+commands = ["cargo test --quiet", "cargo run --quiet -- --help"]

@@ -24,6 +24,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # Labs may consume Coconsole through a pinned git submodule
+          # (labs/minimal-cli); the validator cannot build them without it.
+          submodules: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
