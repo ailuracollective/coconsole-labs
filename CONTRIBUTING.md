@@ -23,3 +23,7 @@ Do not mark work ready merely because an issue exists. Use the repository's revi
 ## Lab-to-framework traceability
 
 Each Lab must declare its minimum and target Coconsole stages and link the exact plan entries. When a Lab discovers a framework issue, link both sides: the Lab issue or PR must reference the Coconsole issue, and the Coconsole issue must identify the originating Lab. Keep framework implementation in the Coconsole repository and consumer-specific behavior in this repository.
+
+## Adding a Lab
+
+A Lab lives at `labs/<lab-name>/` and declares itself in `lab.toml` (name, summary, minimum/target Coconsole stage stems, and `[verification] commands`); its `README.md` must carry the Purpose, Coconsole stages, Capabilities, and Verification sections documented in the root README's "Lab metadata convention". Start from [`docs/lab-template/`](docs/lab-template/). CI discovers Labs by `lab.toml` and runs each Lab's verification commands inside its own directory — see "Validation" in the root README. `python3 scripts/validate-labs.py` runs the same check locally.

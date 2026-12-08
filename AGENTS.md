@@ -29,6 +29,7 @@ Every issue follows the canonical template and title prefix. Triage starts at st
 ## Development and validation
 
 Each Lab must document its purpose, minimum and target Coconsole stages, capabilities exercised, setup, and verification commands in its own README. Keep each Lab independently buildable and testable. Add repository-specific CI only when its actual commands and checks are known.
+The Lab layout and metadata convention (`labs/<lab-name>/lab.toml`, stage fields as Coconsole plan file stems, required README sections) is defined in the root README; start new Labs from `docs/lab-template/`. Repository-level validation is `python3 scripts/validate-labs.py` (discovers `labs/*/lab.toml`, validates metadata and READMEs, runs each Lab's `[verification] commands` inside its own directory; `--skip-commands` for metadata only). The `Validate labs` workflow runs the validator tests plus this validation; zero Labs is a valid state until the first Lab lands.
 
 ## Completion requirements
 

@@ -1,0 +1,33 @@
+---
+name: Validate labs
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  validate-labs:
+    name: Validate lab layout and commands
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run validator tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+      - name: Validate labs
+        run: python3 scripts/validate-labs.py
