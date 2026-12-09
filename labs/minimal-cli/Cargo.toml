@@ -1,0 +1,12 @@
+[package]
+name = "minimal-cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Pinned by git submodule (labs/minimal-cli/coconsole @ 32f1b855b7a2ac8c36f82fef76fec63ea4dc7d87b2b55b8b9a014bb2c3c2d1f5).
+# A plain git dependency cannot fetch Coconsole today: the repository uses
+# the SHA-256 object format and Cargo initializes its git database as SHA-1
+# ("mismatched algorithms: client sha1; server sha256"). Tracked in
+# ailuracollective/coconsole#251; publish will supersede the submodule.
+coconsole = { path = "coconsole/crates/coconsole" }

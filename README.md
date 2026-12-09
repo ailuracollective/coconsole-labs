@@ -4,7 +4,11 @@ Independent consumer applications that exercise [Coconsole](https://github.com/a
 
 This repository is **not** a second implementation of Coconsole. Framework code lives in the Coconsole repository; only consumer applications and repository tooling live here.
 
-No Labs are committed yet. The first Lab is tracked in [#2](https://github.com/ailuracollective/coconsole-labs/issues/2), blocked by the repository conventions in [#1](https://github.com/ailuracollective/coconsole-labs/issues/1).
+## Labs
+
+| Lab                                             | Coconsole stages                                 | Issue |
+| ----------------------------------------------- | ------------------------------------------------ | ----- |
+| [minimal-cli](labs/minimal-cli/README.md)       | `03-declarative-commands-and-parsing` (min = target) | [#2](https://github.com/ailuracollective/coconsole-labs/issues/2) |
 
 ## Repository layout
 

@@ -1,0 +1,3 @@
+[submodule "labs/minimal-cli/coconsole"]
+	path = labs/minimal-cli/coconsole
+	url = https://github.com/ailuracollective/coconsole
