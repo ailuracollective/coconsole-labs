@@ -23,6 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Fetch by branch ref, not by merge-commit SHA: this repository
+          # uses the SHA-256 object format, and checkout's protocol-v2 fetch
+          # of the PR merge SHA fails on the runner ("couldn't find remote
+          # ref"). Testing the PR head instead of the synthetic merge result
+          # is the accepted tradeoff.
+          ref: ${{ github.head_ref || github.ref_name }}
           persist-credentials: false
           # Labs may consume Coconsole through a pinned git submodule
           # (labs/minimal-cli); the validator cannot build them without it.
