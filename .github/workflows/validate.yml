@@ -30,9 +30,14 @@ jobs:
           # is the accepted tradeoff.
           ref: ${{ github.head_ref || github.ref_name }}
           persist-credentials: false
-          # Labs may consume Coconsole through a pinned git submodule
-          # (labs/minimal-cli); the validator cannot build them without it.
-          submodules: true
+      # Initialize submodules with a plain clone instead of checkout's
+      # built-in handling: checkout initializes submodule repositories as
+      # SHA-1 and then fails to fetch the SHA-256 remote ("mismatched
+      # algorithms: client sha1; server sha256"), while clone honors the
+      # remote object format. Labs consume Coconsole through a pinned
+      # submodule (labs/minimal-cli) and cannot build without it.
+      - name: Initialize submodules
+        run: git submodule update --init --recursive
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
