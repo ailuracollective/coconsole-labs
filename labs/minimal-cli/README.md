@@ -23,7 +23,7 @@ No later stage is required. The framework is consumed at a pinned revision (see 
 
 ### Supported revision and known friction
 
-Coconsole is consumed through the `coconsole/` git submodule of this Lab, pinned at `45b56f8d499e2060860248db9ddfa0e155d198319b08904b7093ee53bf3217f4`, and referenced by path (`coconsole = { path = "coconsole/crates/coconsole" }`). A plain cargo git dependency does not work today: the Coconsole repository uses the SHA-256 git object format, while Cargo initializes its git database as SHA-1, so fetching fails with `mismatched algorithms: client sha1; server sha256` (even with `net.git-fetch-with-cli`). Tracked in [ailuracollective/coconsole#251](https://github.com/ailuracollective/coconsole/issues/251); publishing Coconsole later will supersede the submodule. No framework API is bypassed either way.
+Coconsole is consumed through the `coconsole/` git submodule of this Lab, pinned at `32f1b855b7a2ac8c36f82fef76fec63ea4dc7d87b2b55b8b9a014bb2c3c2d1f5`, and referenced by path (`coconsole = { path = "coconsole/crates/coconsole" }`). A plain cargo git dependency does not work today: the Coconsole repository uses the SHA-256 git object format, while Cargo initializes its git database as SHA-1, so fetching fails with `mismatched algorithms: client sha1; server sha256` (even with `net.git-fetch-with-cli`). Tracked in [ailuracollective/coconsole#251](https://github.com/ailuracollective/coconsole/issues/251); publishing Coconsole later will supersede the submodule. No framework API is bypassed either way.
 
 ## Capabilities
 

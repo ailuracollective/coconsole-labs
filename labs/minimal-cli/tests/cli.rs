@@ -18,8 +18,8 @@ fn greets_positional_name() {
         "stderr: {}",
         String::from_utf8_lossy(&out.stderr)
     );
-    // The framework renders a returned String without a trailing newline.
-    assert_eq!(String::from_utf8_lossy(&out.stdout), "Hello, World!");
+    // The framework terminates a returned String with a newline.
+    assert_eq!(String::from_utf8_lossy(&out.stdout), "Hello, World!\n");
 }
 
 #[test]
@@ -30,7 +30,7 @@ fn shout_flag_uppercases_greeting() {
         "stderr: {}",
         String::from_utf8_lossy(&out.stderr)
     );
-    assert_eq!(String::from_utf8_lossy(&out.stdout), "HELLO, WORLD!");
+    assert_eq!(String::from_utf8_lossy(&out.stdout), "HELLO, WORLD!\n");
 }
 
 #[test]
@@ -56,7 +56,7 @@ fn missing_positional_is_invalid_input() {
 fn short_shout_flag_matches_long_flag() {
     let out = run(&["-s", "World"]);
     assert!(out.status.success());
-    assert_eq!(String::from_utf8_lossy(&out.stdout), "HELLO, WORLD!");
+    assert_eq!(String::from_utf8_lossy(&out.stdout), "HELLO, WORLD!\n");
 }
 
 #[test]
